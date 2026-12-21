@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<title>Pawtopia — Pet Supplies Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--ink:#26352d;--muted:#778178;--green:#52745c;--green2:#dfe9dc;--cream:#f7f5ef;--paper:#fffefa;--orange:#e99555;--line:#e9e8df;--red:#c95f52;--shadow:0 12px 35px #26352d12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.topbar{background:var(--ink);color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.3px}
+.topbar b{color:#f4b47c}
+.header{position:sticky;top:0;z-index:10;background:#f7f5eff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font:900 25px Nunito;color:var(--ink);letter-spacing:-1px}
+.brand-mark{width:40px;height:40px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:22px}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks button{background:none;color:#59655c;font-weight:700;font-size:14px}
+.navlinks button:hover,.navlinks button.active{color:var(--green)}
+.nav-actions{display:flex;gap:9px}
+.iconbtn{background:white;border:1px solid var(--line);border-radius:13px;padding:10px 13px;color:var(--ink);font-weight:700}
+.cartcount{background:var(--orange);color:#fff;border-radius:20px;padding:2px 7px;font-size:11px;margin-left:3px}
+.hero{padding:45px 0 30px}
+.hero-card{background:#e7ecdf;border-radius:30px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;min-height:370px}
+.hero-copy{padding:52px 48px;align-self:center}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.hero h1{font:900 clamp(38px,5vw,62px)/1.05 Nunito;letter-spacing:-2px;margin:14px 0}
+.hero h1 span{color:var(--green)}
+.hero p{color:#637067;line-height:1.7;max-width:420px}
+.primary{background:var(--green);color:#fff;padding:13px 20px;border-radius:13px;font-weight:800;box-shadow:0 7px 16px #52745c25}
+.primary:hover{background:#3e6048}
+.secondary{background:var(--green2);color:var(--green);padding:12px 17px;border-radius:12px;font-weight:800}
+.hero-art{display:grid;place-items:center;font-size:clamp(100px,17vw,190px);background:radial-gradient(circle at 50% 48%,#fff9 0 27%,transparent 28%),linear-gradient(135deg,#d5e0d0,#c4d3c0);position:relative}
+.hero-art:after{content:"";position:absolute;width:72%;height:18px;border-radius:50%;background:#7e947d33;bottom:54px;filter:blur(8px)}
+.hero-art span{z-index:1;filter:drop-shadow(0 15px 10px #455a4430)}
+.section{padding:30px 0 48px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:15px}
+.section h2{font:900 29px Nunito;margin:6px 0 0;letter-spacing:-.7px}
+.muted{color:var(--muted)}
+.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 15px}
+.chip{white-space:nowrap;background:white;border:1px solid var(--line);padding:10px 16px;border-radius:30px;color:#647067;font-weight:700;transition:.15s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{background:var(--green);color:white;border-color:var(--green)}
+.toolbar{display:flex;gap:10px;margin:18px 0}
+.search{flex:1;min-width:0;background:white;border:1px solid var(--line);border-radius:13px;padding:13px 15px;outline:none}
+.search:focus,input:focus,select:focus{border-color:#8ca58e;box-shadow:0 0 0 3px #52745c18;outline:none}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;scroll-margin-top:95px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.product-art{height:160px;background:#f0eee6;display:grid;place-items:center;font-size:68px;position:relative}
+.tag{position:absolute;left:12px;top:12px;background:#fff;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800;color:var(--green)}
+.product-info{padding:14px}
+.product-info small{color:var(--muted)}
+.product-info h3{font-size:15px;margin:7px 0 9px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:900;color:var(--green)}
+.add{background:var(--green2);color:var(--green);border-radius:10px;padding:9px 12px;font-weight:900}
+.add:hover{background:var(--green);color:white}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0 0 45px}
+.benefit{background:#fffefa;border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;gap:13px;align-items:center}
+.benefit i{font-style:normal;font-size:26px}
+.benefit b{display:block;font-size:14px}
+.benefit small{color:var(--muted)}
+footer{background:var(--ink);color:#e9eee8;padding:35px 0;margin-top:20px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-inner p{color:#b9c4ba;font-size:13px}
+.view{display:none}
+.view.active{display:block}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0 45px}
+.panel h2{font:900 25px Nunito;margin:0 0 18px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:800;color:#647067}
+.field input,.field select{padding:12px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}
+.full{grid-column:1/-1}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.status{display:inline-block;background:#e5eee3;color:#45694e;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}
+.status.pending{background:#fff0d9;color:#966323}
+.status.ship{background:#e4edf8;color:#496a92}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger{background:#f9e7e4;color:#a74d43;border-radius:9px;padding:8px 10px;font-weight:700}
+.smallbtn{padding:8px 10px;border-radius:9px;background:var(--green2);color:var(--green);font-weight:700}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.cartline{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cartemoji{width:52px;height:52px;border-radius:13px;background:#f0eee6;display:grid;place-items:center;font-size:27px}
+.cartline .grow{flex:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:27px;height:27px;border-radius:8px;background:var(--green2);color:var(--green);font-weight:900}
+.summary{background:#f4f3ec;border-radius:14px;padding:16px;margin-top:17px}
+.summaryrow{display:flex;justify-content:space-between;margin:8px 0;font-size:14px}
+.summaryrow.total{font-weight:900;font-size:18px;border-top:1px solid #ddd;padding-top:12px}
+.modalback{display:none;position:fixed;inset:0;background:#17231dc2;z-index:30;align-items:center;justify-content:center;padding:18px}
+.modalback.show{display:flex}
+.modal{background:var(--paper);border-radius:22px;padding:24px;width:min(540px,100%);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.close{background:#eee;border-radius:10px;padding:8px 11px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:12px;z-index:50;display:none;box-shadow:var(--shadow);font-size:13px}
+.toast.show{display:block}
+.adminlogin{max-width:400px;margin:35px auto}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.admin-tabs button{padding:9px 13px;border-radius:10px;background:#f0efe8;color:#68746b;font-weight:800}
+.admin-tabs button.active{background:var(--green);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#f1f3eb;border-radius:14px;padding:15px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font:900 24px Nunito;margin-top:5px}
+@media(max-width:850px){.product-grid{grid-template-columns:repeat(3,1fr)}.navlinks{gap:12px}.hero-copy{padding:35px 28px}}
+@media(max-width:620px){.wrap{padding:0 15px}.topbar{font-size:11px}.nav{height:65px}.brand{font-size:22px}.brand-mark{width:35px;height:35px}.navlinks{display:none}.nav-actions .iconbtn{padding:9px 10px}.hero{padding:22px 0}.hero-card{grid-template-columns:1fr;min-height:0}.hero-copy{padding:31px 25px 18px}.hero h1{font-size:42px}.hero-art{height:190px;font-size:120px}.hero-art:after{bottom:20px}.section{padding:22px 0 32px}.section h2{font-size:25px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-art{height:130px;font-size:56px}.product-info{padding:11px}.product-info h3{font-size:13px;min-height:32px}.price-row{align-items:end}.price{font-size:13px}.add{padding:8px 10px}.benefits{grid-template-columns:1fr;gap:9px}.benefit{padding:13px}.footer-inner{display:block}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px;margin:15px 0 30px}.stats{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.toolbar{margin-top:13px}.cartline{align-items:flex-start}.cartline .price{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="topbar">🐾 Temukan kebutuhan terbaik sahabat berbulu — <b>belanja nyaman di Pawtopia!</b></div>
+<header class="header">
+  <div class="wrap nav">
+    <div class="brand"><span class="brand-mark">🐾</span> pawtopia</div>
+    <nav class="navlinks">
+      <button class="active" data-nav="shop">Beranda</button>
+      <button data-nav="orders">Pesanan Saya</button>
+      <button data-nav="admin">Admin</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="iconbtn" onclick="showView('orders')">Pesanan</button>
+      <button class="iconbtn" onclick="showCart()">🛒 <span class="cartcount" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="shopView" class="view active">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">Pet supplies • Love in every paw</div>
+          <h1>Happy pets,<br><span>happy home.</span></h1>
+          <p>Semua yang anjing dan kucing kesayanganmu butuhkan, ada di satu tempat. Pilih produk favorit mereka hari ini!</p>
+          <button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Belanja sekarang&nbsp; →</button>
+        </div>
+        <div class="hero-art"><span>🐶 🐱</span></div>
+      </div>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit"><i>🚚</i><div><b>Pengiriman praktis</b><small>Pilih layanan sesuai kebutuhan</small></div></div>
+      <div class="benefit"><i>💚</i><div><b>Produk pilihan</b><small>Untuk anjing dan kucing</small></div></div>
+      <div class="benefit"><i>🔒</i><div><b>Checkout mudah</b><small>Alur belanja yang nyaman</small></div></div>
+    </div>
+
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Pawtopia collection</div>
+          <h2>Temukan favorit mereka</h2>
+          <div class="muted" style="font-size:13px;margin-top:5px">Produk pilihan untuk si kecil di rumah.</div>
+        </div>
+      </div>
+
+      <div class="categories" id="categoryChips"></div>
+
+      <div class="toolbar">
+        <input class="search" id="searchInput" placeholder="Cari makanan, mainan, aksesoris..." oninput="renderProducts()">
+        <select class="search" style="max-width:145px;flex:0 0 145px" id="sortSelect" onchange="renderProducts()">
+          <option value="default">Urutkan</option>
+          <option value="low">Harga terendah</option>
+          <option value="high">Harga tertinggi</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </section>
+
+  <section id="ordersView" class="view">
+    <div class="panel">
+      <div class="eyebrow">Your activity</div>
+      <h2>Pesanan Saya</h2>
+      <div id="orderHistory"></div>
+    </div>
+  </section>
+
+  <section id="adminView" class="view">
+    <div class="panel" id="adminArea">
+      <div class="adminlogin">
+        <div class="eyebrow">Pawtopia control room</div>
+        <h2>Login Admin</h2>
+        <p class="muted" style="font-size:13px">Masuk untuk mengelola produk, penjualan, pembayaran, dan ekspedisi.</p>
+        <div class="field"><label>Username</label><input id="adminUser" placeholder="admin"></div>
+        <div class="field" style="margin-top:12px"><label>Password</label><input id="adminPass" type="password" placeholder="Masukkan password"></div>
+        <button class="primary" style="width:100%;margin-top:16px" onclick="adminLogin()">Masuk ke dashboard</button>
+        <small class="muted" style="display:block;margin-top:12px">Demo: admin / pawtopia123</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand" style="color:white"><span class="brand-mark" style="background:#e99555">🐾</span> pawtopia</div>
+      <p>Everything Your Furry Friends Need.</p>
+    </div>
+    <p>© 2026 Pawtopia. Dibuat dengan cinta untuk anabul. 🐾</p>
+  </div>
+</footer>
+
+<div class="modalback" id="cartModal">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 style="font:900 24px Nunito;margin:0">Keranjang Belanja</h2>
+      <button class="close" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartContents"></div>
+  </div>
+</div>
+
+<div class="modalback" id="checkoutModal">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 style="font:900 24px Nunito;margin:0">Checkout</h2>
+      <button class="close" onclick="closeModal('checkoutModal')">✕</button>
+    </div>
+    <form id="checkoutForm" onsubmit="submitOrder(event)">
+      <div class="formgrid">
+        <div class="field"><label>Nama penerima</label><input required id="buyerName" placeholder="Nama lengkap"></div>
+        <div class="field"><label>No. WhatsApp</label><input required id="buyerPhone" placeholder="08xxxxxxxxxx"></div>
+        <div class="field full"><label>Alamat lengkap</label><input required id="buyerAddress" placeholder="Jalan, nomor rumah, kecamatan, kota"></div>
+        <div class="field">
+          <label>Metode pembayaran</label>
+          <select id="paymentMethod" onchange="renderPaymentFields()">
+            <option>Transfer Bank (simulasi)</option>
+            <option>E-Wallet (simulasi)</option>
+            <option>COD (Bayar di tempat)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ekspedisi</label>
+          <select id="shippingMethod">
+            <option value="12000">Reguler — Rp12.000</option>
+            <option value="20000">Express — Rp20.000</option>
+            <option value="8000">Hemat — Rp8.000</option>
+          </select>
+        </div>
+      </div>
+      <div id="paymentExtraFields" class="formgrid" style="margin-top:13px"></div>
+      <div id="checkoutSummary" class="summary"></div>
+      <button class="primary" style="width:100%;margin-top:15px">Buat pesanan</button>
+      <p class="muted" style="font-size:11px">Demo akademik: pembayaran tidak memproses uang sungguhan.</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const seedProducts=[
+  {id:1,name:'Pawfect Adult Cat Food',category:'Makanan Kucing',pet:'Kucing',price:68000,stock:24,emoji:'🥫',desc:'Makanan bernutrisi untuk kucing dewasa.'},
+  {id:2,name:'Daily Dog Kibble',category:'Makanan Anjing',pet:'Anjing',price:89000,stock:18,emoji:'🦴',desc:'Pakan harian untuk anjing aktif.'},
+  {id:3,name:'Soft Cat Bed',category:'Aksesori',pet:'Kucing',price:115000,stock:9,emoji:'🛏️',desc:'Tempat tidur empuk dan nyaman.'},
+  {id:4,name:'Rope Tug Toy',category:'Mainan',pet:'Anjing',price:35000,stock:30,emoji:'🪢',desc:'Mainan tali untuk bermain bersama.'},
+  {id:5,name:'Cat Teaser Wand',category:'Mainan',pet:'Kucing',price:27000,stock:21,emoji:'🪶',desc:'Mainan interaktif untuk kucing.'},
+  {id:6,name:'Pet Grooming Brush',category:'Perawatan',pet:'Anjing & Kucing',price:42000,stock:15,emoji:'🪮',desc:'Sisir untuk membantu merawat bulu.'},
+  {id:7,name:'Paw Care Shampoo',category:'Perawatan',pet:'Anjing & Kucing',price:56000,stock:12,emoji:'🧴',desc:'Sampo lembut untuk perawatan rutin.'},
+  {id:8,name:'Cute Pet Collar',category:'Aksesori',pet:'Anjing & Kucing',price:32000,stock:27,emoji:'🐾',desc:'Kalung hewan dengan desain manis.'}
+];
+
+const money=n=>'Rp'+Number(n).toLocaleString('id-ID');
+let products=JSON.parse(localStorage.getItem('paw_products')||'null')||seedProducts;
+let cart=JSON.parse(localStorage.getItem('paw_cart')||'{}');
+let orders=JSON.parse(localStorage.getItem('paw_orders')||'[]');
+let activeCategory='Semua';
+let loggedIn=false;
+let adminTab='overview';
+
+function save(){
+  localStorage.setItem('paw_products',JSON.stringify(products));
+  localStorage.setItem('paw_cart',JSON.stringify(cart));
+  localStorage.setItem('paw_orders',JSON.stringify(orders));
+}
+
+function escapeAttr(str){
+  return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toast(msg){
+  let t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2300);
+}
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById(v+'View').classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));
+  if(v==='orders')renderOrders();
+  if(v==='admin'&&loggedIn)renderAdmin();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>showView(b.dataset.nav));
+
+function renderCategories(){
+  let cats=['Semua',...new Set(products.map(p=>p.category))];
+  let container=document.getElementById('categoryChips');
+  container.innerHTML=cats.map(c=>`<button type="button" class="chip ${c===activeCategory?'active':''}" data-category="${escapeAttr(c)}">${escapeAttr(c)}</button>`).join('');
+}
+
+// Event delegation agar tombol kategori selalu bisa diklik tanpa error tanda kutip
+document.getElementById('categoryChips').addEventListener('click',function(e){
+  let btn=e.target.closest('.chip');
+  if(!btn)return;
+  goToCategory(btn.dataset.category);
+});
+
+function goToCategory(category){
+  activeCategory=category;
+  renderCategories();
+  renderProducts();
+  document.getElementById('productGrid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderProducts(){
+  let q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  let sort=document.getElementById('sortSelect')?.value||'default';
+  let list=products.filter(p=>(activeCategory==='Semua'||p.category===activeCategory)&&(p.name+' '+p.category+' '+p.pet).toLowerCase().includes(q));
+  if(sort==='low')list.sort((a,b)=>a.price-b.price);
+  if(sort==='high')list.sort((a,b)=>b.price-a.price);
+  document.getElementById('productGrid').innerHTML=list.length
+    ?list.map(p=>`<article class="product"><div class="product-art"><span class="tag">${p.category}</span>${p.emoji}</div><div class="product-info"><small>${p.pet} · Stok ${p.stock}</small><h3>${p.name}</h3><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addCart(${p.id})">+ Keranjang</button></div></div></article>`).join('')
+    :'<div class="empty" style="grid-column:1/-1">Produk tidak ditemukan.</div>';
+}
+
+function addCart(id){
+  let p=products.find(x=>x.id===id);
+  if(!p||p.stock<1)return toast('Stok produk habis.');
+  cart[id]=(cart[id]||0)+1;
+  save();
+  updateCartCount();
+  toast('Produk ditambahkan ke keranjang!');
+}
+
+function updateCartCount(){
+  document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function cartItems(){
+  return Object.entries(cart).map(([id,q])=>({p:products.find(p=>p.id==id),q})).filter(x=>x.p);
+}
+
+function showCart(){
+  let items=cartItems(),el=document.getElementById('cartContents');
+  if(!items.length){
+    el.innerHTML='<div class="empty">Keranjangmu masih kosong 🐾</div>';
+    document.getElementById('cartModal').classList.add('show');
+    return;
+  }
+  let sub=items.reduce((s,x)=>s+x.p.price*x.q,0);
+  el.innerHTML=items.map(({p,q})=>`<div class="cartline"><div class="cartemoji">${p.emoji}</div><div class="grow"><b style="font-size:13px">${p.name}</b><div class="price">${money(p.price)}</div><div class="qty" style="margin-top:7px"><button onclick="changeQty(${p.id},-1)">−</button>${q}<button onclick="changeQty(${p.id},1)">+</button><button class="danger" onclick="removeCart(${p.id})">Hapus</button></div></div></div>`).join('')
+    +`<div class="summary"><div class="summaryrow"><span>Subtotal</span><b>${money(sub)}</b></div><div class="summaryrow total"><span>Total sementara</span><span>${money(sub)}</span></div></div><button class="primary" style="width:100%;margin-top:14px" onclick="openCheckout()">Lanjut checkout →</button>`;
+  document.getElementById('cartModal').classList.add('show');
+}
+
+function changeQty(id,d){
+  let p=products.find(x=>x.id===id);
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  else if(cart[id]>p.stock){cart[id]=p.stock;toast('Jumlah melebihi stok.');}
+  save();updateCartCount();showCart();
+}
+
+function removeCart(id){
+  delete cart[id];
+  save();updateCartCount();showCart();
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+}
+
+function openCheckout(){
+  if(!cartItems().length)return;
+  closeModal('cartModal');
+  let sub=cartItems().reduce((s,x)=>s+x.p.price*x.q,0);
+  document.getElementById('checkoutSummary').innerHTML=`<div class="summaryrow"><span>Subtotal produk</span><b>${money(sub)}</b></div><div class="summaryrow"><span>Ongkos kirim</span><b id="shippingCost">${money(12000)}</b></div><div class="summaryrow total"><span>Total</span><span id="checkoutTotal">${money(sub+12000)}</span></div>`;
+  document.getElementById('shippingMethod').onchange=()=>{
+    let ship=+document.getElementById('shippingMethod').value;
+    document.getElementById('shippingCost').textContent=money(ship);
+    document.getElementById('checkoutTotal').textContent=money(sub+ship);
+  };
+  renderPaymentFields();
+  document.getElementById('checkoutModal').classList.add('show');
+}
+
+function renderPaymentFields(){
+  let method=document.getElementById('paymentMethod').value;
+  let holder=document.getElementById('paymentExtraFields');
+  if(method.startsWith('Transfer')){
+    holder.innerHTML=`<div class="field"><label>Nama bank</label><input id="paymentProvider" placeholder="Contoh: BCA, BRI, Mandiri" required></div><div class="field"><label>Nomor rekening</label><input id="paymentNumber" inputmode="numeric" placeholder="Masukkan nomor rekening" required></div><div class="field full"><label>Nama pemilik rekening</label><input id="paymentOwner" placeholder="Nama pemilik rekening" required></div>`;
+  }else if(method.startsWith('E-Wallet')){
+    holder.innerHTML=`<div class="field"><label>Jenis e-wallet</label><input id="paymentProvider" placeholder="Contoh: GoPay, OVO, DANA" required></div><div class="field"><label>Nomor HP / akun e-wallet</label><input id="paymentNumber" inputmode="tel" placeholder="08xxxxxxxxxx" required></div><div class="field full"><label>Nama pemilik akun</label><input id="paymentOwner" placeholder="Nama pemilik akun" required></div>`;
+  }else{
+    holder.innerHTML=`<div class="field full"><label>Catatan pembayaran (opsional)</label><input id="paymentNote" placeholder="Contoh: Pembayaran dilakukan saat barang diterima"></div>`;
+  }
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  let items=cartItems();
+  let sub=items.reduce((s,x)=>s+x.p.price*x.q,0);
+  let ship=+document.getElementById('shippingMethod').value;
+  for(let x of items)if(x.q>x.p.stock)return toast('Stok '+x.p.name+' tidak mencukupi.');
+  let id='PWT-'+Date.now().toString().slice(-7);
+  let method=document.getElementById('paymentMethod').value;
+  orders.unshift({
+    id,date:new Date().toLocaleString('id-ID'),
+    name:buyerName.value,phone:buyerPhone.value,address:buyerAddress.value,
+    method,
+    paymentProvider:document.getElementById('paymentProvider')?.value||'',
+    paymentNumber:document.getElementById('paymentNumber')?.value||'',
+    paymentOwner:document.getElementById('paymentOwner')?.value||'',
+    paymentNote:document.getElementById('paymentNote')?.value||'',
+    shipping:document.getElementById('shippingMethod').selectedOptions[0].text,
+    shippingCost:ship,
+    items:items.map(x=>({id:x.p.id,name:x.p.name,price:x.p.price,qty:x.q,emoji:x.p.emoji})),
+    subtotal:sub,total:sub+ship,
+    payment:method.startsWith('COD')?'Bayar di tempat':'Menunggu pembayaran',
+    status:'Diproses',resi:'Belum tersedia'
+  });
+  items.forEach(x=>{let p=products.find(p=>p.id===x.p.id);p.stock-=x.q;});
+  cart={};
+  save();updateCartCount();closeModal('checkoutModal');e.target.reset();
+  toast('Pesanan berhasil dibuat! ID: '+id);
+  showView('orders');
+}
+
+function renderOrders(){
+  let el=document.getElementById('orderHistory');
+  el.innerHTML=orders.length?orders.map(o=>`<div style="border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${o.id}</b><span class="status ${o.status==='Dikirim'?'ship':o.payment==='Menunggu pembayaran'?'pending':''}">${o.status}</span></div><small class="muted">${o.date}</small><div style="margin:12px 0;font-size:13px">${o.items.map(i=>`${i.emoji} ${i.name} × ${i.qty}`).join('<br>')}</div><div class="summaryrow"><span>Pembayaran</span><b>${o.payment}</b></div>${o.paymentProvider?`<div class="summaryrow"><span>Bank / E-wallet</span><b>${o.paymentProvider}</b></div>`:''}${o.paymentNumber?`<div class="summaryrow"><span>No. rekening / akun</span><b>${o.paymentNumber}</b></div>`:''}${o.paymentOwner?`<div class="summaryrow"><span>Nama pemilik akun</span><b>${o.paymentOwner}</b></div>`:''}${o.paymentNote?`<div class="summaryrow"><span>Catatan</span><b>${o.paymentNote}</b></div>`:''}<div class="summaryrow"><span>Ekspedisi</span><b>${o.shipping}</b></div><div class="summaryrow"><span>Resi</span><b>${o.resi}</b></div><div class="summaryrow total"><span>Total</span><span>${money(o.total)}</span></div></div>`).join(''):'<div class="empty">Belum ada pesanan. Yuk, pilih kebutuhan anabulmu! 🐶🐱</div>';
+}
+
+function adminLogin(){
+  if(adminUser.value==='admin'&&adminPass.value==='pawtopia123'){
+    loggedIn=true;
+    renderAdmin();
+  }else toast('Username atau password salah.');
+}
+
+function renderAdmin(){
+  let a=document.getElementById('adminArea');
+  let revenue=orders.reduce((s,o)=>s+o.total,0);
+  a.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><div class="eyebrow">Pawtopia control room</div><h2 style="margin:4px 0">Dashboard Admin</h2></div><button class="danger" onclick="loggedIn=false;renderAdmin()">Keluar</button></div><div class="admin-tabs">${[['overview','Ringkasan'],['products','Produk'],['orders','Penjualan & Pengiriman']].map(([k,v])=>`<button class="${adminTab===k?'active':''}" onclick="adminTab='${k}';renderAdmin()">${v}</button>`).join('')}</div><div id="adminContent"></div>`;
+  let c=document.getElementById('adminContent');
+  if(adminTab==='overview')c.innerHTML=`<div class="stats"><div class="stat"><small>Total produk</small><strong>${products.length}</strong></div><div class="stat"><small>Total pesanan</small><strong>${orders.length}</strong></div><div class="stat"><small>Nilai penjualan</small><strong style="font-size:18px">${money(revenue)}</strong></div></div><h3>Pesanan terbaru</h3>${orders.slice(0,5).map(o=>`<div class="summaryrow"><span>${o.id} · ${o.name}</span><b>${money(o.total)}</b></div>`).join('')||'<p class="muted">Belum ada transaksi.</p>'}`;
+  if(adminTab==='products')c.innerHTML=`<h3>Tambah produk</h3><form class="formgrid" onsubmit="addProduct(event)"><div class="field"><label>Nama produk</label><input id="newName" required></div><div class="field"><label>Kategori</label><select id="newCat"><option>Makanan Kucing</option><option>Makanan Anjing</option><option>Mainan</option><option>Aksesori</option><option>Perawatan</option></select></div><div class="field"><label>Harga (angka)</label><input id="newPrice" type="number" min="1" required></div><div class="field"><label>Stok</label><input id="newStock" type="number" min="0" required></div><div class="field"><label>Emoji produk</label><input id="newEmoji" value="🐾" maxlength="4"></div><button class="primary" style="align-self:end">+ Simpan produk</button></form><h3 style="margin-top:25px">Daftar produk</h3><div class="table-wrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody>${products.map(p=>`<tr><td>${p.emoji} ${p.name}</td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><button class="danger" onclick="deleteProduct(${p.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div>`;
+  if(adminTab==='orders')c.innerHTML=orders.length?`<div class="table-wrap"><table><thead><tr><th>ID / Pembeli</th><th>Total</th><th>Pembayaran</th><th>Status & Resi</th><th>Aksi</th></tr></thead><tbody>${orders.map(o=>`<tr><td><b>${o.id}</b><br>${o.name}<br><small>${o.phone}</small></td><td>${money(o.total)}</td><td><select onchange="updatePayment('${o.id}',this.value)"><option ${o.payment==='Menunggu pembayaran'?'selected':''}>Menunggu pembayaran</option><option ${o.payment==='Lunas'?'selected':''}>Lunas</option><option ${o.payment==='Bayar di tempat'?'selected':''}>Bayar di tempat</option></select><br><small>${o.paymentProvider||''} ${o.paymentNumber||''}</small></td><td><select onchange="updateStatus('${o.id}',this.value)"><option>Diproses</option><option ${o.status==='Dikirim'?'selected':''}>Dikirim</option><option ${o.status==='Selesai'?'selected':''}>Selesai</option><option ${o.status==='Dibatalkan'?'selected':''}>Dibatalkan</option></select><input style="width:130px;padding:7px;border:1px solid var(--line);border-radius:8px;margin-top:5px" placeholder="Nomor resi" value="${o.resi==='Belum tersedia'?'':o.resi}" onchange="updateResi('${o.id}',this.value)"></td><td><button class="smallbtn" onclick="toast('Perubahan tersimpan otomatis.')">Simpan</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada pesanan.</div>';
+}
+
+function addProduct(e){
+  e.preventDefault();
+  products.push({
+    id:Date.now(),
+    name:newName.value,
+    category:newCat.value,
+    pet:newCat.value.includes('Kucing')?'Kucing':newCat.value.includes('Anjing')?'Anjing':'Anjing & Kucing',
+    price:+newPrice.value,
+    stock:+newStock.value,
+    emoji:newEmoji.value||'🐾',
+    desc:''
+  });
+  save();renderAdmin();renderCategories();renderProducts();
+  toast('Produk berhasil ditambahkan.');
+}
+
+function deleteProduct(id){
+  if(!confirm('Hapus produk ini?'))return;
+  products=products.filter(p=>p.id!==id);
+  delete cart[id];
+  save();renderAdmin();renderCategories();renderProducts();updateCartCount();
+}
+
+function updatePayment(id,v){
+  let o=orders.find(x=>x.id===id);
+  o.payment=v;
+  save();toast('Status pembayaran diperbarui.');
+}
+
+function updateStatus(id,v){
+  let o=orders.find(x=>x.id===id);
+  o.status=v;
+  save();toast('Status pesanan diperbarui.');
+}
+
+function updateResi(id,v){
+  let o=orders.find(x=>x.id===id);
+  o.resi=v||'Belum tersedia';
+  save();toast('Nomor resi diperbarui.');
+}
+
+renderCategories();
+renderProducts();
+updateCartCount();
+</script>
+</body>
+</html>
